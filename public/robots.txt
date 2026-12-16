@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.zarpavet.example/sitemap-index.xml
+Sitemap: https://veterinaria-zarpa.vercel.app/sitemap-index.xml
