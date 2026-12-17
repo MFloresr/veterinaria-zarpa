@@ -1,0 +1,56 @@
+---
+// Botón de modo claro u oscuro: sigue al sistema y, si el visitante lo pulsa, recuerda su elección (clave «tema»).
+---
+
+<button class="tema" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro" data-meta-claro="#fffbe8" data-meta-oscuro="#16130d">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><mask id="tm-p"><rect width="32" height="32" fill="#fff"/><circle class="mord" cx="22" cy="19" r="6" fill="#000" stroke="none"/></mask><g mask="url(#tm-p)"><path d="M16 14.6c-4.6 0-8.6 4.2-8.6 8.4 0 3.2 2.6 4.4 5 3.6 1.2-.4 2.2-.8 3.6-.8s2.4.4 3.6.8c2.4.8 5-.4 5-3.6 0-4.2-4-8.4-8.6-8.4z" fill="currentColor" stroke="none"/></g><g class="dedos" fill="currentColor" stroke="none"><ellipse cx="6.8" cy="12.8" rx="2.5" ry="3.3" transform="rotate(-22 6.8 12.8)"/><ellipse cx="12.4" cy="7.6" rx="2.6" ry="3.5" transform="rotate(-8 12.4 7.6)"/><ellipse cx="19.6" cy="7.6" rx="2.6" ry="3.5" transform="rotate(8 19.6 7.6)"/><ellipse cx="25.2" cy="12.8" rx="2.5" ry="3.3" transform="rotate(22 25.2 12.8)"/></g><g class="n"><path d="M26.4 22v.1M5.6 24v.1M29 17v.1" stroke-width="2.4"/></g></svg>
+</button>
+
+<style is:global>
+.tema svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: filter .4s; }
+.tema svg * { transform-box: view-box; }
+.tema .d, .tema .n { transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+:root[data-es-oscuro='true'] .tema .d { opacity: 0; }
+:root:not([data-es-oscuro='true']) .tema .n { opacity: 0; }
+.tema--pop svg { animation: tema-pop .55s cubic-bezier(.3,1.5,.5,1); }
+@keyframes tema-pop { 0% { transform: scale(.7) rotate(-14deg); } 60% { transform: scale(1.12) rotate(5deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tema svg, .tema svg * { transition: none !important; animation: none !important; } }
+
+.tema .mord { transform: translate(13px, -4px); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+:root[data-es-oscuro='true'] .tema .mord { transform: none; }
+.tema .dedos { transform-origin: 16px 16px; transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+:root[data-es-oscuro='true'] .tema .dedos { transform: scale(.88); }
+
+.cabecera .tema { position: relative; color: #121212; --tema-acento: #ff4d8d; --tema-fondo: var(--amarillo); flex: none; }
+.tema:hover svg { transform: rotate(-8deg) scale(1.08); }
+.tema svg { transition: transform .25s, filter .4s; }
+</style>
+
+<script>
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('.tema');
+  const sistema = window.matchMedia('(prefers-color-scheme: dark)');
+  const esOscuro = () => (raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : sistema.matches);
+  function pintar() {
+    const oscuro = esOscuro();
+    raiz.dataset.esOscuro = String(oscuro);
+    const texto = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    boton?.setAttribute('aria-label', texto);
+    boton?.setAttribute('title', texto);
+    const color = (oscuro ? boton?.dataset.metaOscuro : boton?.dataset.metaClaro) ?? '';
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = color; m.removeAttribute('media'); });
+  }
+  boton?.addEventListener('click', () => {
+    const siguiente = esOscuro() ? 'claro' : 'oscuro';
+    raiz.dataset.tema = siguiente;
+    // Se recuerda la elección solo porque el visitante la ha pedido con el botón.
+    try { localStorage.setItem('tema', siguiente); } catch { /* sin almacenamiento: vale solo en esta visita */ }
+    pintar();
+    boton.classList.remove('tema--pop');
+    void boton.offsetWidth;
+    boton.classList.add('tema--pop');
+  });
+  boton?.addEventListener('animationend', () => boton.classList.remove('tema--pop'));
+  sistema.addEventListener('change', pintar);
+  pintar();
+</script>
