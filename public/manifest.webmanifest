@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Zarpa",
+  "short_name": "Zarpa",
+  "description": "Clínica veterinaria con cita online, urgencias y calendario de vacunas. Guía rápida para saber si lo que le pasa a tu animal es urgente.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffbe8",
+  "theme_color": "#fffbe8",
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
