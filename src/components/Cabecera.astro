@@ -1,4 +1,5 @@
 ---
+import Instalar from './Instalar.astro';
 import Tema from './Tema.astro';
 import { menu, sitio } from '../lib/sitio';
 import Huella from './Huella.astro';
@@ -17,6 +18,7 @@ const actual = (href: string) => (ruta === href || (href !== '/' && ruta.startsW
       <a class="btn btn--peq btn--rosa" href="/urgencias/">Urgencias</a>
       <a class="btn btn--peq" href="/cita/">Pedir cita</a>
       <Tema />
+      <Instalar />
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú"><span></span></button>
     </div>
   </div>
